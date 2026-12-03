@@ -396,7 +396,12 @@
       const title = item.title || `Analysis #${item.id}`;
       const dateStr = formatTimestamp(item.created_at);
       const countStr = `${item.total_files ?? 0} files`;
-      opt.textContent = dateStr ? `${title} (${countStr}, ${dateStr})` : `${title} (${countStr})`;
+      const fullLabel = dateStr ? `${title} (${countStr}, ${dateStr})` : `${title} (${countStr})`;
+      const compactTitle = title.length > 34 ? `${title.slice(0, 31).trimEnd()}…` : title;
+      opt.textContent = title.toLowerCase().includes('files')
+        ? compactTitle
+        : `${compactTitle} (${countStr})`;
+      opt.title = fullLabel;
       if (selectedId !== null && Number(selectedId) === Number(item.id)) {
         opt.selected = true;
       }
