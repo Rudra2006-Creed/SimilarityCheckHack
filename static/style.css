@@ -14,35 +14,37 @@
   --secondary: #E6DBD5;
   --secondary-foreground: #22223B;
   --muted: #EBE1DC;
-  --muted-foreground: #5C576B;
+  --muted-foreground: #544F63;
   --accent: #E2CFCB;
   --accent-foreground: #22223B;
-  --border: #D4C5C1;
-  --input: #C9ADA7;
+  --border: #D0C0BC;
+  --input: #C4A7A0;
   --ring: #4A4E69;
-  --ring-offset: rgba(74, 78, 105, 0.22);
+  --ring-offset: rgba(74, 78, 105, 0.24);
 
-  /* Subtle elevation */
-  --shadow-xs: 0 1px 2px 0 rgba(34, 34, 59, 0.06);
-  --shadow-sm: 0 1px 3px 0 rgba(34, 34, 59, 0.09), 0 1px 2px -1px rgba(34, 34, 59, 0.05);
-  --shadow-dialog: 0 18px 42px -12px rgba(34, 34, 59, 0.26), 0 4px 12px -4px rgba(34, 34, 59, 0.12);
+  /* Crisp layered elevation shadows */
+  --shadow-xs: 0 1px 2px rgba(34, 34, 59, 0.08), 0 1px 3px rgba(34, 34, 59, 0.06);
+  --shadow-sm: 0 4px 12px -2px rgba(34, 34, 59, 0.10), 0 2px 5px -1px rgba(34, 34, 59, 0.07);
+  --shadow-md: 0 10px 24px -6px rgba(34, 34, 59, 0.14), 0 4px 10px -3px rgba(34, 34, 59, 0.08);
+  --shadow-dialog: 0 24px 56px -12px rgba(34, 34, 59, 0.34), 0 8px 20px -6px rgba(34, 34, 59, 0.16);
 
-  /* Semantic accents harmonized with twilight & dusty-rose palette */
-  --high-text: #9B2236;
-  --high-bg: #FBE9EC;
-  --high-border: #E8B7C0;
+  /* Semantic accents — deeper, authoritative dark crimson for high alerts */
+  --high-text: #6E1020;
+  --high-bar: #6E1020;
+  --high-bg: #F6D8DE;
+  --high-border: #CE8E9B;
 
-  --mod-text: #965214;
-  --mod-bg: #FCF3E6;
-  --mod-border: #E9CCA4;
+  --mod-text: #85460E;
+  --mod-bg: #FBF0DF;
+  --mod-border: #DFBE90;
 
   --low-text: #4A4E69;
   --low-bg: #EBE1DC;
-  --low-border: #D4C5C1;
+  --low-border: #D0C0BC;
 
-  --cleared-text: #276749;
-  --cleared-bg: #EBF5EF;
-  --cleared-border: #AED6BE;
+  --cleared-text: #1F5C3F;
+  --cleared-bg: #E6F4EC;
+  --cleared-border: #9CCCB0;
 
   /* Diff passage highlight */
   --diff-mark-bg: #F4DFA0;
@@ -62,49 +64,52 @@
 }
 
 [data-theme="dark"] {
-  --background: #22223B;
-  --foreground: #F2E9E4;
-  --card: #2B2C47;
-  --card-foreground: #F2E9E4;
-  --popover: #2B2C47;
-  --popover-foreground: #F2E9E4;
-  --primary: #C9ADA7;
-  --primary-foreground: #22223B;
-  --secondary: #3A3D58;
-  --secondary-foreground: #F2E9E4;
-  --muted: #323450;
-  --muted-foreground: #C9ADA7;
-  --accent: #4A4E69;
-  --accent-foreground: #F2E9E4;
-  --border: #4A4E69;
-  --input: #5D617F;
-  --ring: #C9ADA7;
-  --ring-offset: rgba(201, 173, 167, 0.25);
+  --background: #161627;
+  --foreground: #FAF5F2;
+  --card: #22223B;
+  --card-foreground: #FAF5F2;
+  --popover: #22223B;
+  --popover-foreground: #FAF5F2;
+  --primary: #E2C6C0;
+  --primary-foreground: #161627;
+  --secondary: #343657;
+  --secondary-foreground: #FAF5F2;
+  --muted: #2B2D4B;
+  --muted-foreground: #DFD5D0;
+  --accent: #3B3E63;
+  --accent-foreground: #FAF5F2;
+  --border: #55597C;
+  --input: #666B91;
+  --ring: #E2C6C0;
+  --ring-offset: rgba(226, 198, 192, 0.28);
 
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.42);
-  --shadow-dialog: 0 20px 50px -12px rgba(10, 10, 20, 0.72);
+  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 6px 18px -3px rgba(0, 0, 0, 0.52), 0 2px 6px -1px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 14px 30px -6px rgba(0, 0, 0, 0.62), 0 6px 14px -4px rgba(0, 0, 0, 0.44);
+  --shadow-dialog: 0 28px 64px -12px rgba(0, 0, 0, 0.80), 0 10px 24px -6px rgba(0, 0, 0, 0.56);
 
-  --high-text: #F9A8B8;
-  --high-bg: rgba(155, 34, 54, 0.32);
-  --high-border: rgba(249, 168, 184, 0.35);
+  /* High-contrast dark semantic tokens (WCAG AA/AAA) */
+  --high-text: #FFC2CC;
+  --high-bar: #B91C3B;
+  --high-bg: #541422;
+  --high-border: #C4455B;
 
-  --mod-text: #F6CF92;
-  --mod-bg: rgba(150, 82, 20, 0.32);
-  --mod-border: rgba(246, 207, 146, 0.35);
+  --mod-text: #FDE0A6;
+  --mod-bg: #4E3110;
+  --mod-border: #B87B2E;
 
-  --low-text: #C9ADA7;
-  --low-bg: #323450;
-  --low-border: #4A4E69;
+  --low-text: #E5DCD7;
+  --low-bg: #323456;
+  --low-border: #5D6188;
 
-  --cleared-text: #9AE6B4;
-  --cleared-bg: rgba(39, 103, 73, 0.32);
-  --cleared-border: rgba(154, 230, 180, 0.35);
+  --cleared-text: #B4F0CA;
+  --cleared-bg: #16402B;
+  --cleared-border: #3B8C62;
 
-  --diff-mark-bg: rgba(244, 223, 160, 0.22);
-  --diff-mark-rule: #C9ADA7;
-  --diff-mark-active-bg: rgba(244, 223, 160, 0.38);
-  --diff-mark-active-ring: #F2E9E4;
+  --diff-mark-bg: rgba(244, 214, 118, 0.30);
+  --diff-mark-rule: #F2CC60;
+  --diff-mark-active-bg: rgba(244, 214, 118, 0.48);
+  --diff-mark-active-ring: #FAF5F2;
 }
 
 *,
@@ -170,6 +175,7 @@ pre,
   background-color: var(--card);
   border-bottom: 1px solid var(--border);
   border-top: 3px solid #4A4E69;
+  box-shadow: var(--shadow-sm);
 }
 
 .topbar-inner {
@@ -263,6 +269,11 @@ pre,
   transition: border-color 120ms ease, background-color 120ms ease;
 }
 
+.select-input option {
+  background-color: var(--card);
+  color: var(--foreground);
+}
+
 .select-input:hover:not(:disabled) {
   background-color: var(--accent);
 }
@@ -322,7 +333,7 @@ pre,
 .btn-primary {
   background-color: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -458,7 +469,7 @@ pre,
   color: var(--card-foreground);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
 }
 
 .panel-header {
@@ -900,11 +911,16 @@ details[open] > summary .chevron-icon {
   background-color: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   padding: 1.125rem 1.25rem;
   display: flex;
   flex-direction: column-reverse;
   gap: 0.375rem;
+  transition: box-shadow 140ms ease;
+}
+
+.metric-cell:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .metric-value {
@@ -1385,7 +1401,7 @@ th[aria-sort="ascending"] .sort-indicator::after {
 }
 
 .sim-bar-fill.is-high {
-  background-color: var(--high-text);
+  background-color: var(--high-bar);
 }
 
 .sim-bar-fill.is-moderate {
@@ -1400,7 +1416,7 @@ th[aria-sort="ascending"] .sort-indicator::after {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   min-width: 50px;
 }
 
