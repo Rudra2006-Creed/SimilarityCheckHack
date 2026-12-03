@@ -1384,7 +1384,28 @@
     }
   }
 
+  function initTheme() {
+    const saved = window.localStorage?.getItem('simicheck_theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          window.localStorage?.setItem('simicheck_theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          window.localStorage?.setItem('simicheck_theme', 'dark');
+        }
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     bindEvents();
     fetchAnalysesList(null, true);
   });
