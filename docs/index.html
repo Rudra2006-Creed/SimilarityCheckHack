@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimiCheck — Academic Similarity Review</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2310253A'/%3E%3Crect x='5' y='4.5' width='9' height='12.5' rx='1.2' fill='none' stroke='%23FCFDFB' stroke-width='1.5'/%3E%3Cpath d='M9.5 8h8.5a1.2 1.2 0 0 1 1.2 1.2v9.1a1.2 1.2 0 0 1-1.2 1.2H10.7a1.2 1.2 0 0 1-1.2-1.2V17' fill='none' stroke='%23FCFDFB' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./engine.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <!-- Deep Prussian Masthead -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="11" height="14" rx="1.5"></rect>
+            <path d="M9 7h11a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 21h-9.5A1.5 1.5 0 0 1 9 19.5V17"></path>
+            <line x1="7" y1="7" x2="12" y2="7"></line>
+            <line x1="7" y1="10.5" x2="12" y2="10.5"></line>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">SimiCheck</span>
+          <span class="brand-subtitle">Submission proofing desk</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="history-control">
+          <label for="history-select" class="sr-only">Saved analyses</label>
+          <select id="history-select" class="select-input" aria-label="Saved analyses" disabled>
+            <option value="">No saved batches</option>
+          </select>
+          <button
+            type="button"
+            id="delete-analysis-btn"
+            class="btn btn-icon btn-masthead-ghost"
+            title="Delete selected batch"
+            aria-label="Delete selected batch"
+            disabled
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="toggle-upload-btn"
+            class="btn btn-masthead"
+            aria-expanded="true"
+            aria-controls="upload-panel"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="toggle-upload-label">Hide upload</span>
+          </button>
+
+          <button
+            type="button"
+            id="export-csv-btn"
+            class="btn btn-masthead-outline"
+            disabled
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div id="workbench" class="workbench is-upload-open">
+      <!-- Left Rail: Submission Intake & Quiet Review Note -->
+      <aside class="workbench-rail" aria-label="Batch intake and proofing guide">
+        <section id="upload-panel" class="folio-panel upload-panel" aria-labelledby="upload-panel-heading">
+          <div class="panel-header">
+            <h1 id="upload-panel-heading" class="panel-title-serif">Compare a new batch</h1>
+            <p class="panel-subtitle">Queue plain-text student essays for pairwise lexical scoring and passage inspection.</p>
+          </div>
+
+          <form id="upload-form" class="upload-form" novalidate>
+            <div class="upload-files-col">
+              <div id="dropzone" class="dropzone">
+                <input
+                  type="file"
+                  id="file-input"
+                  name="files"
+                  multiple
+                  accept=".txt"
+                  aria-label="Select plain-text (.txt) submission files"
+                >
+                <div class="dropzone-content">
+                  <svg class="dropzone-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 12 15 15"></polyline>
+                  </svg>
+                  <p class="dropzone-primary">Drop <code>.txt</code> essays here or browse</p>
+                  <p class="dropzone-secondary">Multi-file selection supported</p>
+                </div>
+              </div>
+
+              <div id="queued-files-wrap" class="queued-files-wrap" hidden>
+                <div class="queued-files-header">
+                  <span class="queued-files-title">
+                    Queued (<span id="queued-count" class="tabular-nums">0</span>)
+                  </span>
+                  <button type="button" id="clear-files-btn" class="btn-link">Clear queue</button>
+                </div>
+                <ul id="queued-files-list" class="queued-files-list" aria-live="polite"></ul>
+              </div>
+            </div>
+
+            <div class="upload-config-col">
+              <div class="field-group">
+                <label for="analysis-title" class="field-label">Batch title</label>
+                <input
+                  type="text"
+                  id="analysis-title"
+                  name="title"
+                  class="text-input"
+                  placeholder="e.g., History 204 Midterm — Section B"
+                  maxlength="160"
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="min-words" class="field-label">Minimum word count</label>
+                <div class="field-inline">
+                  <input
+                    type="number"
+                    id="min-words"
+                    name="min_words"
+                    class="text-input input-narrow tabular-nums"
+                    value="20"
+                    min="1"
+                    max="5000"
+                    step="1"
+                  >
+                  <span class="field-help">Shorter files are excluded from scoring.</span>
+                </div>
+              </div>
+
+              <details class="boilerplate-details">
+                <summary class="boilerplate-summary">
+                  <svg class="chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                  <span>Ignore shared prompt text</span>
+                </summary>
+                <div class="boilerplate-body">
+                  <label for="boilerplate-input" class="sr-only">Shared prompt or boilerplate text to exclude</label>
+                  <textarea
+                    id="boilerplate-input"
+                    name="boilerplate"
+                    class="textarea-input"
+                    rows="4"
+                    placeholder="Paste common instructions, rubrics, or cover headers to strip before comparison..."
+                  ></textarea>
+                </div>
+              </details>
+            </div>
+
+            <div id="upload-error" class="inline-alert inline-alert-error" role="alert" hidden></div>
+
+            <div class="upload-footer">
+              <button type="submit" id="run-analysis-btn" class="btn btn-primary btn-full">
+                <span id="run-btn-spinner" class="spinner" aria-hidden="true" hidden></span>
+                <span id="run-btn-label">Compare submissions</span>
+              </button>
+              <button type="button" id="load-samples-btn" class="btn btn-secondary btn-full">
+                Load 6 sample essays
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="disclaimer-note" aria-label="Review disclaimer">
+          <svg class="disclaimer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <p>Runs locally in your browser (files are never uploaded to external servers). Similarity measures lexical overlap only—verify flagged pairs side-by-side before grading.</p>
+        </aside>
+      </aside>
+
+      <!-- Main Review Folio -->
+      <div class="workbench-main">
+        <!-- Empty Workspace State -->
+        <section id="empty-workspace" class="folio-panel empty-workspace" hidden>
+          <div class="empty-workspace-inner">
+            <h2 class="empty-workspace-title">Upload student files to start</h2>
+            <p class="empty-workspace-desc">Queue two or more <code>.txt</code> submissions in the intake panel to score pairwise similarity, detect exact SHA-256 duplicates, and inspect shared passages side-by-side.</p>
+          </div>
+        </section>
+
+        <!-- Active Analysis Workspace -->
+        <div id="analysis-workspace" class="analysis-workspace" hidden>
+          <!-- Session Title Bar -->
+          <header class="session-heading-bar">
+            <h2 id="analysis-header-title" class="session-title">Analysis report</h2>
+            <div id="analysis-header-meta" class="session-meta"></div>
+          </header>
+
+          <!-- Unified Ruled Ledger Metrics Band -->
+          <section class="folio-panel metrics-band" aria-label="Analysis overview metrics">
+            <div class="metrics-strip">
+              <article class="metric-cell">
+                <span id="metric-files" class="metric-value tabular-nums">0</span>
+                <span class="metric-label">Files uploaded</span>
+              </article>
+              <article class="metric-cell">
+                <span id="metric-pairs" class="metric-value tabular-nums">0</span>
+                <span class="metric-label">Pairs compared</span>
+              </article>
+              <article class="metric-cell">
+                <span id="metric-flagged" class="metric-value tabular-nums">0</span>
+                <span class="metric-label">Pairs at &ge; 50%</span>
+              </article>
+              <article class="metric-cell">
+                <span id="metric-highest" class="metric-value tabular-nums">—</span>
+                <span class="metric-label">Highest similarity</span>
+              </article>
+            </div>
+          </section>
+
+          <!-- Submission Health Strip -->
+          <section class="folio-panel health-panel" aria-label="Submission health summary">
+            <div class="health-bar">
+              <div class="health-heading">Submission intake</div>
+              <div class="health-badges">
+                <span class="health-chip health-chip-valid">
+                  <span>Valid</span>
+                  <strong id="health-valid" class="tabular-nums">0</strong>
+                </span>
+                <span class="health-chip health-chip-dup">
+                  <span>Exact duplicates</span>
+                  <strong id="health-duplicates" class="tabular-nums">0</strong>
+                </span>
+                <span class="health-chip health-chip-short">
+                  <span>Below word floor</span>
+                  <strong id="health-short" class="tabular-nums">0</strong>
+                </span>
+                <span class="health-chip health-chip-empty">
+                  <span>Empty files</span>
+                  <strong id="health-empty" class="tabular-nums">0</strong>
+                </span>
+              </div>
+            </div>
+
+            <div id="analysis-notice" class="notice-callout" role="status" hidden></div>
+
+            <details class="submissions-details">
+              <summary class="submissions-summary">
+                <svg class="chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>Inspect uploaded roster (<span id="submissions-total-count" class="tabular-nums">0</span> files)</span>
+              </summary>
+              <div class="submissions-table-wrap">
+                <table class="submissions-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Filename</th>
+                      <th scope="col" class="col-num">Words</th>
+                      <th scope="col">SHA-256 prefix</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="submissions-list"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <!-- Ranked Similarity Report Table -->
+          <section class="folio-panel report-panel" aria-labelledby="report-heading">
+            <div class="report-toolbar">
+              <div class="report-title-group">
+                <h3 id="report-heading" class="panel-title-serif">Pairwise similarity</h3>
+                <span id="results-count-label" class="results-count tabular-nums"></span>
+              </div>
+
+              <div class="report-filters">
+                <div class="search-wrap">
+                  <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input
+                    type="search"
+                    id="search-input"
+                    class="text-input search-input"
+                    placeholder="Filter by student filename..."
+                    aria-label="Filter comparisons by filename"
+                  >
+                </div>
+
+                <div id="filter-pills" class="filter-pills" role="group" aria-label="Filter by similarity severity or review status">
+                  <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+                  <button type="button" class="filter-pill" data-filter="high">High &ge; 75%</button>
+                  <button type="button" class="filter-pill" data-filter="moderate">Moderate 40–74%</button>
+                  <button type="button" class="filter-pill" data-filter="flagged">Flagged</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-rank">#</th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="pair">
+                        <span>Submission pair</span>
+                        <span class="sort-indicator" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="descending">
+                      <button type="button" class="sort-btn is-active" data-sort="similarity">
+                        <span>Similarity</span>
+                        <span class="sort-indicator" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="matches">
+                        <span>Shared passages</span>
+                        <span class="sort-indicator" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="status">
+                        <span>Review</span>
+                        <span class="sort-indicator" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" class="col-action">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="comparisons-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="table-empty-state" class="table-empty-state" hidden>
+              <p id="table-empty-message">No comparison pairs match the active filter.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Proofing Desk Split-Diff Modal -->
+  <div
+    id="diff-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="diff-modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <div class="modal-header-main">
+          <div class="modal-title-row">
+            <h2 id="diff-modal-title" class="modal-title">Submission comparison</h2>
+            <span id="diff-modal-score" class="badge tabular-nums">0.0%</span>
+            <span id="diff-modal-dup-badge" class="badge badge-high" hidden>Exact duplicate</span>
+            <span id="diff-modal-boilerplate-badge" class="badge badge-low" hidden>Boilerplate excluded</span>
+          </div>
+          <div id="diff-modal-subtitle" class="modal-subtitle"></div>
+        </div>
+        <button
+          type="button"
+          id="diff-close-btn"
+          class="btn btn-icon btn-masthead-ghost"
+          aria-label="Close comparison dialog"
+          title="Close (Esc)"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Passage Navigation Strip -->
+      <div id="diff-match-strip" class="match-strip" aria-label="Matched passages navigation"></div>
+
+      <!-- Modal Error / Loading Banner -->
+      <div id="diff-modal-status" class="diff-modal-status" hidden></div>
+
+      <!-- Split 50/50 Manuscript Reading Sheets -->
+      <div class="diff-panes">
+        <section class="diff-pane" aria-labelledby="diff-file-a-name">
+          <div class="diff-pane-header">
+            <span id="diff-file-a-name" class="diff-pane-filename">File A</span>
+            <span id="diff-file-a-meta" class="diff-pane-meta tabular-nums"></span>
+          </div>
+          <div id="diff-file-a-body" class="diff-pane-body" tabindex="0"></div>
+        </section>
+
+        <section class="diff-pane" aria-labelledby="diff-file-b-name">
+          <div class="diff-pane-header">
+            <span id="diff-file-b-name" class="diff-pane-filename">File B</span>
+            <span id="diff-file-b-meta" class="diff-pane-meta tabular-nums"></span>
+          </div>
+          <div id="diff-file-b-body" class="diff-pane-body" tabindex="0"></div>
+        </section>
+      </div>
+
+      <!-- Instructor Decision Bar -->
+      <footer class="review-panel">
+        <div class="review-decision-row">
+          <div class="review-status-col">
+            <span class="field-label">Review decision</span>
+            <div id="review-status-group" class="segmented-control" role="radiogroup" aria-label="Review decision status">
+              <button type="button" class="segment-btn" role="radio" aria-checked="true" data-status="Unreviewed">Unreviewed</button>
+              <button type="button" class="segment-btn" role="radio" aria-checked="false" data-status="Flagged">Flagged</button>
+              <button type="button" class="segment-btn" role="radio" aria-checked="false" data-status="Cleared">Cleared</button>
+            </div>
+          </div>
+
+          <div class="review-note-col">
+            <label for="teacher-note-input" class="field-label">Instructor note</label>
+            <textarea
+              id="teacher-note-input"
+              class="textarea-input review-note-textarea"
+              rows="2"
+              placeholder="Record citation context, follow-up action, or grading notes..."
+            ></textarea>
+          </div>
+
+          <div class="review-submit-col">
+            <button type="button" id="save-review-btn" class="btn btn-primary">Save decision</button>
+            <span id="review-save-status" class="review-save-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
