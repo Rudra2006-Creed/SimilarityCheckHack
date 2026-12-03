@@ -1,55 +1,54 @@
 /* =========================================================
-   SimiCheck — shadcn/ui Reference Design System
-   Light & Dark neutral zinc tokens, crisp 1px borders,
-   compact 14px control density, TabsList & Dialog geometry.
+   SimiCheck — shadcn/ui Architecture + Coolors Forest Palette
+   Palette: #DAD7CD · #A3B18A · #588157 · #3A5A40 · #344E41
    ========================================================= */
 :root {
-  --background: #FFFFFF;
-  --foreground: #09090B;
-  --card: #FFFFFF;
-  --card-foreground: #09090B;
-  --popover: #FFFFFF;
-  --popover-foreground: #09090B;
-  --primary: #18181B;
-  --primary-foreground: #FAFAFA;
-  --secondary: #F4F4F5;
-  --secondary-foreground: #18181B;
-  --muted: #F4F4F5;
-  --muted-foreground: #71717A;
-  --accent: #F4F4F5;
-  --accent-foreground: #18181B;
-  --border: #E4E4E7;
-  --input: #E4E4E7;
-  --ring: #18181B;
-  --ring-offset: rgba(24, 24, 27, 0.14);
+  --background: #F3F1EA;
+  --foreground: #1D2D25;
+  --card: #FAF9F5;
+  --card-foreground: #1D2D25;
+  --popover: #FAF9F5;
+  --popover-foreground: #1D2D25;
+  --primary: #3A5A40;
+  --primary-foreground: #FAF9F5;
+  --secondary: #DAD7CD;
+  --secondary-foreground: #344E41;
+  --muted: #E9E6DC;
+  --muted-foreground: #4C6053;
+  --accent: #DCE3D1;
+  --accent-foreground: #344E41;
+  --border: #CCCBBF;
+  --input: #BFC4B4;
+  --ring: #588157;
+  --ring-offset: rgba(88, 129, 87, 0.22);
 
   /* Subtle elevation */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
-  --shadow-dialog: 0 16px 40px -12px rgba(9, 9, 11, 0.18), 0 4px 12px -4px rgba(9, 9, 11, 0.08);
+  --shadow-xs: 0 1px 2px 0 rgba(52, 78, 65, 0.06);
+  --shadow-sm: 0 1px 3px 0 rgba(52, 78, 65, 0.09), 0 1px 2px -1px rgba(52, 78, 65, 0.05);
+  --shadow-dialog: 0 18px 42px -12px rgba(29, 45, 37, 0.24), 0 4px 12px -4px rgba(29, 45, 37, 0.1);
 
-  /* Semantic accents */
-  --high-text: #B91C1C;
-  --high-bg: #FEF2F2;
-  --high-border: #FECACA;
+  /* Semantic accents harmonized with forest palette */
+  --high-text: #9E2A2B;
+  --high-bg: #FBEAEA;
+  --high-border: #E8B8B8;
 
-  --mod-text: #B45309;
-  --mod-bg: #FFFBEB;
-  --mod-border: #FDE68A;
+  --mod-text: #9A5B13;
+  --mod-bg: #FDF4E3;
+  --mod-border: #E8CFA0;
 
-  --low-text: #52525B;
-  --low-bg: #F4F4F5;
-  --low-border: #E4E4E7;
+  --low-text: #344E41;
+  --low-bg: #E9E6DC;
+  --low-border: #CCCBBF;
 
-  --cleared-text: #15803D;
-  --cleared-bg: #F0FDF4;
-  --cleared-border: #BBF7D0;
+  --cleared-text: #3A5A40;
+  --cleared-bg: #E6EFE4;
+  --cleared-border: #A3B18A;
 
   /* Diff passage highlight */
-  --diff-mark-bg: #FEF08A;
-  --diff-mark-rule: #CA8A04;
-  --diff-mark-active-bg: #FDE047;
-  --diff-mark-active-ring: #18181B;
+  --diff-mark-bg: #EFE29E;
+  --diff-mark-rule: #588157;
+  --diff-mark-active-bg: #E5D16B;
+  --diff-mark-active-ring: #344E41;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -63,49 +62,49 @@
 }
 
 [data-theme="dark"] {
-  --background: #09090B;
-  --foreground: #FAFAFA;
-  --card: #09090B;
-  --card-foreground: #FAFAFA;
-  --popover: #09090B;
-  --popover-foreground: #FAFAFA;
-  --primary: #FAFAFA;
-  --primary-foreground: #18181B;
-  --secondary: #27272A;
-  --secondary-foreground: #FAFAFA;
-  --muted: #18181B;
-  --muted-foreground: #A1A1AA;
-  --accent: #27272A;
-  --accent-foreground: #FAFAFA;
-  --border: #27272A;
-  --input: #27272A;
-  --ring: #D4D4D8;
-  --ring-offset: rgba(212, 212, 216, 0.2);
+  --background: #1B2922;
+  --foreground: #DAD7CD;
+  --card: #23352C;
+  --card-foreground: #DAD7CD;
+  --popover: #23352C;
+  --popover-foreground: #DAD7CD;
+  --primary: #A3B18A;
+  --primary-foreground: #1B2922;
+  --secondary: #2F463A;
+  --secondary-foreground: #DAD7CD;
+  --muted: #283C32;
+  --muted-foreground: #A3B18A;
+  --accent: #3A5A40;
+  --accent-foreground: #FAF9F5;
+  --border: #344E41;
+  --input: #3A5A40;
+  --ring: #588157;
+  --ring-offset: rgba(163, 177, 138, 0.25);
 
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45);
-  --shadow-dialog: 0 20px 50px -12px rgba(0, 0, 0, 0.7);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.42);
+  --shadow-dialog: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
 
-  --high-text: #FCA5A5;
-  --high-bg: rgba(127, 29, 29, 0.35);
-  --high-border: rgba(248, 113, 113, 0.35);
+  --high-text: #F7A8A8;
+  --high-bg: rgba(158, 42, 43, 0.28);
+  --high-border: rgba(247, 168, 168, 0.35);
 
-  --mod-text: #FCD34D;
-  --mod-bg: rgba(120, 53, 15, 0.35);
-  --mod-border: rgba(251, 191, 36, 0.35);
+  --mod-text: #F5CE87;
+  --mod-bg: rgba(154, 91, 19, 0.28);
+  --mod-border: rgba(245, 206, 135, 0.35);
 
-  --low-text: #A1A1AA;
-  --low-bg: #18181B;
-  --low-border: #27272A;
+  --low-text: #A3B18A;
+  --low-bg: #283C32;
+  --low-border: #344E41;
 
-  --cleared-text: #86EFAC;
-  --cleared-bg: rgba(20, 83, 45, 0.35);
-  --cleared-border: rgba(74, 222, 128, 0.35);
+  --cleared-text: #B8CE9E;
+  --cleared-bg: rgba(88, 129, 87, 0.28);
+  --cleared-border: rgba(163, 177, 138, 0.4);
 
-  --diff-mark-bg: rgba(250, 204, 21, 0.25);
-  --diff-mark-rule: #EAB308;
-  --diff-mark-active-bg: rgba(250, 204, 21, 0.42);
-  --diff-mark-active-ring: #FAFAFA;
+  --diff-mark-bg: rgba(239, 226, 158, 0.24);
+  --diff-mark-rule: #A3B18A;
+  --diff-mark-active-bg: rgba(239, 226, 158, 0.4);
+  --diff-mark-active-ring: #DAD7CD;
 }
 
 *,
@@ -168,8 +167,9 @@ pre,
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: var(--background);
+  background-color: var(--card);
   border-bottom: 1px solid var(--border);
+  border-top: 3px solid #3A5A40;
 }
 
 .topbar-inner {
@@ -316,7 +316,13 @@ pre,
 }
 
 .btn-primary:hover:not(:disabled) {
-  opacity: 0.9;
+  background-color: #344E41;
+  color: #FAF9F5;
+}
+
+[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background-color: #DAD7CD;
+  color: #1B2922;
 }
 
 .btn-secondary,
