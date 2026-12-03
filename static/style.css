@@ -1,54 +1,54 @@
 /* =========================================================
-   SimiCheck — shadcn/ui Architecture + Coolors Forest Palette
-   Palette: #DAD7CD · #A3B18A · #588157 · #3A5A40 · #344E41
+   SimiCheck — shadcn/ui Architecture + Coolors Twilight Palette
+   Palette: #22223B · #4A4E69 · #9A8C98 · #C9ADA7 · #F2E9E4
    ========================================================= */
 :root {
-  --background: #F3F1EA;
-  --foreground: #1D2D25;
-  --card: #FAF9F5;
-  --card-foreground: #1D2D25;
-  --popover: #FAF9F5;
-  --popover-foreground: #1D2D25;
-  --primary: #3A5A40;
-  --primary-foreground: #FAF9F5;
-  --secondary: #DAD7CD;
-  --secondary-foreground: #344E41;
-  --muted: #E9E6DC;
-  --muted-foreground: #4C6053;
-  --accent: #DCE3D1;
-  --accent-foreground: #344E41;
-  --border: #CCCBBF;
-  --input: #BFC4B4;
-  --ring: #588157;
-  --ring-offset: rgba(88, 129, 87, 0.22);
+  --background: #F2E9E4;
+  --foreground: #22223B;
+  --card: #FAF6F4;
+  --card-foreground: #22223B;
+  --popover: #FAF6F4;
+  --popover-foreground: #22223B;
+  --primary: #4A4E69;
+  --primary-foreground: #FAF6F4;
+  --secondary: #E6DBD5;
+  --secondary-foreground: #22223B;
+  --muted: #EBE1DC;
+  --muted-foreground: #5C576B;
+  --accent: #E2CFCB;
+  --accent-foreground: #22223B;
+  --border: #D4C5C1;
+  --input: #C9ADA7;
+  --ring: #4A4E69;
+  --ring-offset: rgba(74, 78, 105, 0.22);
 
   /* Subtle elevation */
-  --shadow-xs: 0 1px 2px 0 rgba(52, 78, 65, 0.06);
-  --shadow-sm: 0 1px 3px 0 rgba(52, 78, 65, 0.09), 0 1px 2px -1px rgba(52, 78, 65, 0.05);
-  --shadow-dialog: 0 18px 42px -12px rgba(29, 45, 37, 0.24), 0 4px 12px -4px rgba(29, 45, 37, 0.1);
+  --shadow-xs: 0 1px 2px 0 rgba(34, 34, 59, 0.06);
+  --shadow-sm: 0 1px 3px 0 rgba(34, 34, 59, 0.09), 0 1px 2px -1px rgba(34, 34, 59, 0.05);
+  --shadow-dialog: 0 18px 42px -12px rgba(34, 34, 59, 0.26), 0 4px 12px -4px rgba(34, 34, 59, 0.12);
 
-  /* Semantic accents harmonized with forest palette */
-  --high-text: #9E2A2B;
-  --high-bg: #FBEAEA;
-  --high-border: #E8B8B8;
+  /* Semantic accents harmonized with twilight & dusty-rose palette */
+  --high-text: #9B2236;
+  --high-bg: #FBE9EC;
+  --high-border: #E8B7C0;
 
-  --mod-text: #9A5B13;
-  --mod-bg: #FDF4E3;
-  --mod-border: #E8CFA0;
+  --mod-text: #965214;
+  --mod-bg: #FCF3E6;
+  --mod-border: #E9CCA4;
 
-  --low-text: #344E41;
-  --low-bg: #E9E6DC;
-  --low-border: #CCCBBF;
+  --low-text: #4A4E69;
+  --low-bg: #EBE1DC;
+  --low-border: #D4C5C1;
 
-  --cleared-text: #3A5A40;
-  --cleared-bg: #E6EFE4;
-  --cleared-border: #A3B18A;
+  --cleared-text: #276749;
+  --cleared-bg: #EBF5EF;
+  --cleared-border: #AED6BE;
 
   /* Diff passage highlight */
-  --diff-mark-bg: #EFE29E;
-  --diff-mark-rule: #588157;
-  --diff-mark-active-bg: #E5D16B;
-  --diff-mark-active-ring: #344E41;
+  --diff-mark-bg: #F4DFA0;
+  --diff-mark-rule: #4A4E69;
+  --diff-mark-active-bg: #ECD07B;
+  --diff-mark-active-ring: #22223B;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -62,49 +62,49 @@
 }
 
 [data-theme="dark"] {
-  --background: #1B2922;
-  --foreground: #DAD7CD;
-  --card: #23352C;
-  --card-foreground: #DAD7CD;
-  --popover: #23352C;
-  --popover-foreground: #DAD7CD;
-  --primary: #A3B18A;
-  --primary-foreground: #1B2922;
-  --secondary: #2F463A;
-  --secondary-foreground: #DAD7CD;
-  --muted: #283C32;
-  --muted-foreground: #A3B18A;
-  --accent: #3A5A40;
-  --accent-foreground: #FAF9F5;
-  --border: #344E41;
-  --input: #3A5A40;
-  --ring: #588157;
-  --ring-offset: rgba(163, 177, 138, 0.25);
+  --background: #22223B;
+  --foreground: #F2E9E4;
+  --card: #2B2C47;
+  --card-foreground: #F2E9E4;
+  --popover: #2B2C47;
+  --popover-foreground: #F2E9E4;
+  --primary: #C9ADA7;
+  --primary-foreground: #22223B;
+  --secondary: #3A3D58;
+  --secondary-foreground: #F2E9E4;
+  --muted: #323450;
+  --muted-foreground: #C9ADA7;
+  --accent: #4A4E69;
+  --accent-foreground: #F2E9E4;
+  --border: #4A4E69;
+  --input: #5D617F;
+  --ring: #C9ADA7;
+  --ring-offset: rgba(201, 173, 167, 0.25);
 
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.42);
-  --shadow-dialog: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
+  --shadow-dialog: 0 20px 50px -12px rgba(10, 10, 20, 0.72);
 
-  --high-text: #F7A8A8;
-  --high-bg: rgba(158, 42, 43, 0.28);
-  --high-border: rgba(247, 168, 168, 0.35);
+  --high-text: #F9A8B8;
+  --high-bg: rgba(155, 34, 54, 0.32);
+  --high-border: rgba(249, 168, 184, 0.35);
 
-  --mod-text: #F5CE87;
-  --mod-bg: rgba(154, 91, 19, 0.28);
-  --mod-border: rgba(245, 206, 135, 0.35);
+  --mod-text: #F6CF92;
+  --mod-bg: rgba(150, 82, 20, 0.32);
+  --mod-border: rgba(246, 207, 146, 0.35);
 
-  --low-text: #A3B18A;
-  --low-bg: #283C32;
-  --low-border: #344E41;
+  --low-text: #C9ADA7;
+  --low-bg: #323450;
+  --low-border: #4A4E69;
 
-  --cleared-text: #B8CE9E;
-  --cleared-bg: rgba(88, 129, 87, 0.28);
-  --cleared-border: rgba(163, 177, 138, 0.4);
+  --cleared-text: #9AE6B4;
+  --cleared-bg: rgba(39, 103, 73, 0.32);
+  --cleared-border: rgba(154, 230, 180, 0.35);
 
-  --diff-mark-bg: rgba(239, 226, 158, 0.24);
-  --diff-mark-rule: #A3B18A;
-  --diff-mark-active-bg: rgba(239, 226, 158, 0.4);
-  --diff-mark-active-ring: #DAD7CD;
+  --diff-mark-bg: rgba(244, 223, 160, 0.22);
+  --diff-mark-rule: #C9ADA7;
+  --diff-mark-active-bg: rgba(244, 223, 160, 0.38);
+  --diff-mark-active-ring: #F2E9E4;
 }
 
 *,
@@ -169,7 +169,7 @@ pre,
   z-index: 40;
   background-color: var(--card);
   border-bottom: 1px solid var(--border);
-  border-top: 3px solid #3A5A40;
+  border-top: 3px solid #4A4E69;
 }
 
 .topbar-inner {
@@ -326,13 +326,13 @@ pre,
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #344E41;
-  color: #FAF9F5;
+  background-color: #22223B;
+  color: #F2E9E4;
 }
 
 [data-theme="dark"] .btn-primary:hover:not(:disabled) {
-  background-color: #DAD7CD;
-  color: #1B2922;
+  background-color: #F2E9E4;
+  color: #22223B;
 }
 
 .btn-secondary,
