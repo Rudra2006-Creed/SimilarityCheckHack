@@ -1,0 +1,7 @@
+Automated decision systems are increasingly deployed across corporate human resources departments to filter high-volume applicant pools before any recruiter reads a resume. In this assignment, students evaluate how historical training data, proxy variables, and audit transparency shape fairness outcomes in algorithmic hiring pipelines.
+
+Beyond recruitment software, physical logistics hubs illustrate a distinct frontier of workplace automation centered on autonomous mobile robots and wearable ergonomic exoskeletons. Fulfillment centers now coordinate hundreds of battery-powered shelf carriers using real-time indoor telemetry, drastically reducing the daily mileage walked by floor technicians during peak seasonal surges.
+
+However, pairing human pickers with machine-paced conveyor benchmarks introduces acute musculoskeletal strain when software dashboards escalate hourly quota targets without accounting for fatigue recovery. Vibration sensors mounted on pallet lifters and refrigerated sorting belts can forecast mechanical wear days before a breakdown, yet similar preventive guardrails are seldom applied to worker rest intervals.
+
+Constructive labor agreements in northern European distribution parks demonstrate that automation need not erode job quality. By funding paid mechatronics apprenticeships, co-designing safe pacing thresholds with floor stewards, and sharing productivity dividends through predictable shift schedules, logistics operators have lowered turnover while sustaining throughput gains.

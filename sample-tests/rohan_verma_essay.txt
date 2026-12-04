@@ -1,0 +1,7 @@
+Automated decision systems are increasingly deployed across corporate human resources departments to filter high-volume applicant pools before any recruiter reads a resume. In this assignment, students evaluate how historical training data, proxy variables, and audit transparency shape fairness outcomes in algorithmic hiring pipelines.
+
+When companies train resume-ranking models on a decade of past hiring decisions, the software absorbs every structural imbalance embedded in those legacy records. Even when sensitive attributes like gender, age, or ethnicity are stripped from the input schema, machine learning classifiers routinely reconstruct them through correlated proxy variables including postal codes, extracurricular clubs, and graduation years.
+
+Across several documented enterprise deployments, screening algorithms systematically penalized career gaps associated with parental leave and downgraded applicants from non-traditional universities despite comparable technical portfolios. Because software vendors frequently treat scoring weights as proprietary trade secrets, rejected candidates rarely receive an intelligible explanation or a practical way to contest automated filtering errors.
+
+Addressing these disparities requires mandatory pre-deployment disparate-impact audits conducted by independent third parties rather than voluntary vendor self-certifications. Employers should maintain meaningful human oversight at shortlist boundaries and allow applicants to request manual review whenever an automated model flags their dossier.
